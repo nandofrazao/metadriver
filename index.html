@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetaDriver</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;margin:0}
+.card{background:#1e293b;margin:10px;padding:20px;border-radius:12px}
+button{padding:15px;margin:5px;border:none;border-radius:10px;font-size:16px}
+</style>
+</head>
+<body>
+
+<h2>🚗 MetaDriver</h2>
+
+<div class="card">
+<h1 id="lucro">R$ 0</h1>
+<p id="hora">R$ 0/h</p>
+<p id="tempo">0 min</p>
+<p id="status">PARADO</p>
+</div>
+
+<div class="card">
+<button onclick="add(10)">+10</button>
+<button onclick="add(20)">+20</button>
+<button onclick="add(50)">+50</button>
+</div>
+
+<div class="card">
+<button onclick="abastecer()">⛽</button>
+<button onclick="tempo()">+10min</button>
+</div>
+
+<script>
+let g=0,a=0,t=0;
+function add(v){g+=v;u()}
+function abastecer(){a+=Number(prompt("Valor:"));u()}
+function tempo(){t+=10;u()}
+function u(){
+let km=g*1.4;
+let custo=km*1;
+let lucro=g-custo-a;
+let h=t/60;
+let ph=h?lucro/h:0;
+document.getElementById("lucro").innerHTML="R$ "+lucro.toFixed(2);
+document.getElementById("hora").innerHTML="R$ "+ph.toFixed(2)+"/h";
+document.getElementById("tempo").innerHTML=t+" min";
+document.getElementById("status").innerHTML=
+ph>=45?"🟢":
+ph>=35?"🟡":"🔴";
+}
+</script>
+
+</body>
+</html>
